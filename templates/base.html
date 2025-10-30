@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <title>Adrián Romero Maldonado | Portfolio</title>
+  </head>
+
+  <body>
+    <div>
+      {% include "includes/header.html" %} 
+        {% block content %} 
+      {% endblock %}
+    </div>
+  </body>
+  
+  <script>
+    function createDot() {
+      const dot = document.createElement('div');
+      dot.className = 'red-dot';
+      dot.style.left = Math.random() * window.innerWidth + 'px';
+      dot.style.top = Math.random() * window.innerHeight + 'px';
+      dot.style.opacity = '1';
+      document.body.appendChild(dot);
+
+      let opacity = 1;
+      const fadeInterval = setInterval(() => {
+        opacity -= 0.01;
+        if(window.innerHeight >= parseFloat(dot.style.top))
+          dot.style.top = (parseFloat(dot.style.top) + 2) + 'px';
+        dot.style.opacity = opacity;
+        
+        if (opacity <= 0) {
+          clearInterval(fadeInterval);
+          dot.remove();
+        }
+      }, 50);
+    }
+
+    setInterval(createDot, 100);
+  </script>
+</html>
