@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="contact-container">
+  <div class="contact-wrapper">
+    <h1 class="contact-title">Contact</h1>
+    <p class="contact-subtitle">Have a project in mind? Let's talk!</p>
+    
+    {% if messages %}
+      <div class="messages-container">
+        {% for message in messages %}
+          <div class="message message-{{ message.tags }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="contact-options">
+      <div class="contact-form-card">
+        <h2 class="card-title">
+          <span class="red-text">&lt;</span> Send me an Email <span class="red-text">/&gt;</span>
+        </h2>
+        <form method="POST" class="contact-form">
+          {% csrf_token %}
+          
+          <div class="form-group">
+            <label for="{{ form.name.id_for_label }}" class="form-label">{{ form.name.label }}</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+              <span class="error-message">{{ form.name.errors }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <span class="error-message">{{ form.email.errors }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.subject.id_for_label }}" class="form-label">{{ form.subject.label }}</label>
+            {{ form.subject }}
+            {% if form.subject.errors %}
+              <span class="error-message">{{ form.subject.errors }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.message.id_for_label }}" class="form-label">{{ form.message.label }}</label>
+            {{ form.message }}
+            {% if form.message.errors %}
+              <span class="error-message">{{ form.message.errors }}</span>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.contact-container {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-wrapper {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.contact-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff0000;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.contact-subtitle {
+  text-align: center;
+  color: #808080;
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.contact-options {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.contact-form-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #ff0000;
+  padding: 2.5rem;
+  transition: box-shadow 0.3s ease;
+  max-width: 600px;
+  width: 100%;
+}
+
+.contact-form-card:hover {
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+}
+
+.card-title {
+  color: #e0e0e0;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.red-text {
+  color: #ff0000;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.form-input,
+.form-textarea {
+  background: rgba(20, 20, 20, 0.8);
+  border: 2px solid #333;
+  color: #e0e0e0;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.error-message {
+  color: #ff0000;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.submit-btn {
+  background: transparent;
+  border: 2px solid #ff0000;
+  color: #ff0000;
+  padding: 1rem 2rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  background: #ff0000;
+  color: #0a0a0a;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.submit-btn:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+.messages-container {
+  margin-bottom: 2rem;
+}
+
+.message {
+  padding: 1rem;
+  border: 2px solid;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.message-success {
+  border-color: #25D366;
+  color: #25D366;
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.message-error {
+  border-color: #ff0000;
+  color: #ff0000;
+  background: rgba(255, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .contact-title {
+    font-size: 2rem;
+  }
+  
+  .contact-form-card {
+    padding: 1.5rem;
+  }
+}
+</style>
+
+{% endblock %}

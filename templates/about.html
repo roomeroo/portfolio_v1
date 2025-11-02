@@ -1,0 +1,418 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="about-container">
+  <div class="about-wrapper">
+      <h1 class="about-title">
+        <span class="red-text">&lt;</span> About Me <span class="red-text">/&gt;</span>
+      </h1>
+    
+    <div class="about-content">
+      <div class="profile-section">
+        <div class="profile-image-wrapper">
+          <img src="{% static 'adrian.jpg' %}" alt="Adrián Romero" class="profile-image">
+          <div class="image-border"></div>
+        </div>
+        
+        <div class="profile-info">
+          <h2 class="name-title">
+            <span class="red-text">&lt;</span> Adrián Romero Maldonado <span class="red-text">/&gt;</span>
+          </h2>
+          <p class="role">Multi-Platform Application Developer</p>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <div class="description-card">
+          <h3 class="section-title">
+            <span class="red-text">//</span> Profile
+          </h3>
+          <p class="description-text">
+            I'm a 2nd year student of <span class="red-text">Multi-Platform Application Development (DAM)</span>, 
+            passionate about creating innovative and efficient technological solutions. My training combines solid 
+            theoretical knowledge with practical experience in software development, allowing me to approach 
+            projects from a comprehensive perspective.
+          </p>
+        </div>
+
+        <div class="description-card">
+          <h3 class="section-title">
+            <span class="red-text">//</span> Education
+          </h3>
+          <div class="education-item">
+            <div class="education-header">
+              <h4 class="education-title">Higher Degree in Multi-Platform Application Development</h4>
+              <span class="education-year">2023 - Present</span>
+            </div>
+            <p class="education-desc">2nd year student specialized in multi-platform application development.</p>
+          </div>
+          
+          <div class="education-item">
+            <div class="education-header">
+              <h4 class="education-title">Web Technologies Certificate</h4>
+              <span class="education-year">Certificate</span>
+            </div>
+            <p class="education-desc">Specialized training in modern web technologies, frameworks and front-end and back-end development tools.</p>
+          </div>
+        </div>
+
+        <div class="description-card">
+          <h3 class="section-title">
+            <span class="red-text">//</span> Professional Experience
+          </h3>
+          <div class="experience-item">
+            <div class="experience-header">
+              <h4 class="experience-title">Software Developer</h4>
+              <span class="experience-company">Properly Software SL</span>
+              <span class="experience-duration">6 months</span>
+            </div>
+            <p class="experience-desc">
+              During my experience at Properly Software SL, I worked on the development and maintenance of software 
+              applications, contributing to projects that improved the company's operational efficiency. 
+              I gained practical experience in agile methodologies, teamwork and development of solutions 
+              oriented to customer needs.
+            </p>
+            <ul class="experience-skills">
+              <li>Enterprise application development</li>
+              <li>Collaboration in multidisciplinary teams</li>
+              <li>Agile methodology implementation</li>
+              <li>Complex technical problem solving</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="description-card">
+          <h3 class="section-title">
+            <span class="red-text">//</span> Technical Skills
+          </h3>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h4 class="category-title">Languages</h4>
+              <div class="skill-items">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">C</span>
+                <span class="skill-tag">Kotlin</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h4 class="category-title">Frameworks & Libraries</h4>
+              <div class="skill-items">
+                <span class="skill-tag">Django</span>
+                <span class="skill-tag">Spring Boot</span>
+                <span class="skill-tag">Angular</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">Android</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h4 class="category-title">Tools</h4>
+              <div class="skill-items">
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Firebase</span>
+                <span class="skill-tag">AWS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="description-card">
+          <h3 class="section-title">
+            <span class="red-text">//</span> Interests & Goals
+          </h3>
+          <p class="description-text">
+            My main interest focuses on developing multiplatform applications that offer exceptional user experiences. 
+            I like to stay up to date with the latest technological trends and participate in projects that involve 
+            interesting technical challenges.
+          </p>
+          <p class="description-text">
+            My professional goal is to continue growing as a developer, specializing in modern architectures and best 
+            software development practices, while contributing to projects that generate a positive impact.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.about-container {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.about-wrapper {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff0000;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.red-text {
+  color: #ff0000;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.profile-image-wrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ff0000;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.image-border {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  border-radius: 50%;
+  border: 2px solid #ff0000;
+  opacity: 0.3;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+.profile-info {
+  text-align: center;
+}
+
+.name-title {
+  font-size: 2rem;
+  color: #e0e0e0;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.role {
+  font-size: 1.2rem;
+  color: #808080;
+  font-style: italic;
+}
+
+.description-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.description-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #ff0000;
+  padding: 2rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.description-card:hover {
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: #e0e0e0;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.description-text {
+  color: #e0e0e0;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.education-item,
+.experience-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #333;
+}
+
+.education-item:last-child,
+.experience-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.education-header,
+.experience-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.education-title,
+.experience-title {
+  color: #ff0000;
+  font-size: 1.2rem;
+  font-weight: bold;
+  flex: 1;
+  min-width: 200px;
+}
+
+.experience-company {
+  color: #e0e0e0;
+  font-weight: bold;
+}
+
+.education-year,
+.experience-duration {
+  color: #808080;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid #ff0000;
+  border-radius: 4px;
+}
+
+.education-desc,
+.experience-desc {
+  color: #e0e0e0;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.experience-skills {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.experience-skills li {
+  color: #808080;
+  padding: 0.25rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.experience-skills li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #ff0000;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-category {
+  margin-bottom: 1rem;
+}
+
+.category-title {
+  color: #ff0000;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-tag {
+  background: rgba(255, 0, 0, 0.1);
+  color: #e0e0e0;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ff0000;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+  background: rgba(255, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .profile-image-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .name-title {
+    font-size: 1.5rem;
+  }
+  
+  .description-card {
+    padding: 1.5rem;
+  }
+  
+  .education-header,
+  .experience-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+
+{% endblock %}
+
